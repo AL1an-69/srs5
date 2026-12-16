@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Обзор{% endblock %} · Розничные продажи</title>
+  <link rel="stylesheet" href="{% static 'vendor/tabler/tabler.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/retail.css' %}">
+</head>
+<body>
+  <div class="page">
+    {% include 'retail/partials/nav.html' %}
+    <div class="page-wrapper">
+      <main class="page-body">
+        <div class="container-xl">
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="{% static 'vendor/tabler/tabler.min.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'retail/base.html' %}
+{% block content %}
+  <header class="screen-heading heading-actions">
+    <div>
+      <h1 class="page-title">Обзор продаж</h1>
+      <p class="text-secondary mb-0">Online Retail · октябрь и ноябрь 2011 года</p>
+    </div>
+    <a href="{% url 'invoices' %}" class="btn btn-primary">Открыть заказы</a>
+  </header>
+  {% include 'retail/partials/metrics.html' %}
+  <section class="card mt-3" aria-labelledby="monthly-title">
+    <div class="card-header"><h2 class="card-title" id="monthly-title">Продажи по месяцам</h2></div>
+    <div class="card-body">
+      {% for item in monthly %}
+        <div class="month-row">
+          <div class="month-name">{{ item.month|date:"F Y" }}</div>
+          <div class="progress progress-lg" role="progressbar" aria-label="{{ item.month|date:'F Y' }}" aria-valuenow="{{ item.width }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-teal" style="width: {{ item.width }}%"></div>
+          </div>
+          <div class="month-total">£{{ item.total|floatformat:"2g" }}<small class="text-secondary d-block">{{ item.orders|floatformat:"0g" }} заказов</small></div>
+        </div>
+      {% empty %}
+        <p class="text-secondary mb-0">Заказы пока не загружены.</p>
+      {% endfor %}
+    </div>
+  </section>
+  <p class="text-secondary small mt-3"><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Источник: UCI Online Retail</a>. Учтены строки с положительным количеством и ценой.</p>
+{% endblock %}

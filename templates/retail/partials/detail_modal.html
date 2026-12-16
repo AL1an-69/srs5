@@ -1,0 +1,20 @@
+<div class="modal modal-blur fade" id="invoice-details" tabindex="-1" aria-labelledby="invoice-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <section class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="invoice-title">Детали заказа</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body" id="invoice-details-body" aria-live="polite">
+        <p id="detail-status" class="text-secondary mb-0">Загрузка…</p>
+        <dl class="detail-grid mb-0" id="detail-values" hidden>
+          <dt>Дата</dt><dd data-field="date"></dd>
+          <dt>Страна</dt><dd data-field="market"></dd>
+          <dt>Строк в заказе</dt><dd data-field="lines"></dd>
+          <dt>Единиц товара</dt><dd data-field="units"></dd>
+          <dt>Сумма</dt><dd data-field="total"></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+{% extends 'retail/base.html' %}
+{% load static %}
+{% block title %}{% if saved_only %}Избранное{% else %}Заказы{% endif %}{% endblock %}
+{% block content %}
+  <header class="screen-heading">
+    <h1 class="page-title">{% if saved_only %}Избранное{% else %}Заказы{% endif %}</h1>
+    <p class="text-secondary mb-0">{% if saved_only %}Закладки текущего браузера{% else %}Продажи интернет-магазина в октябре и ноябре 2011 года{% endif %}</p>
+  </header>
+  <div id="invoice-app" data-list-url="{{ list_url }}" data-saved-only="{{ saved_only|yesno:'true,false' }}">
+    <div hidden>{% csrf_token %}</div>
+    {% if not saved_only %}
+      <div class="card mb-3"><div class="card-body">{% include 'retail/partials/filters.html' %}</div></div>
+    {% endif %}
+    <p id="invoice-notice" class="visually-hidden" role="status" aria-live="polite"></p>
+    <section id="invoice-results" class="card" aria-label="Список заказов">
+      {% include 'retail/partials/results.html' %}
+    </section>
+    {% include 'retail/partials/detail_modal.html' %}
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/invoices.js' %}" defer></script>
+{% endblock %}

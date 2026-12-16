@@ -1,0 +1,48 @@
+<div class="card-header results-header">
+  <h2 class="card-title">{% if saved_only %}Сохранённые заказы{% else %}Найденные заказы{% endif %}</h2>
+  <span class="badge bg-teal-lt" data-count="{{ page_obj.paginator.count }}">{{ page_obj.paginator.count|floatformat:"0g" }}</span>
+</div>
+<div class="table-responsive">
+  <table class="table table-vcenter card-table invoice-table">
+    <thead><tr>
+      <th scope="col">Заказ</th><th scope="col" class="d-none d-md-table-cell">Дата</th>
+      <th scope="col" class="d-none d-md-table-cell">Страна</th>
+      <th scope="col" class="text-end">Сумма</th><th scope="col">Действия</th>
+    </tr></thead>
+    <tbody>
+      {% for invoice in page_obj %}
+        <tr data-invoice="{{ invoice.pk }}">
+          <th scope="row">
+            <span class="d-block">№ {{ invoice.number }}</span>
+            <small class="d-block d-md-none fw-normal text-secondary">{{ invoice.date|date:"d.m.Y" }} · {{ invoice.market.name }}</small>
+          </th>
+          <td class="d-none d-md-table-cell">{{ invoice.date|date:"d.m.Y" }}</td>
+          <td class="d-none d-md-table-cell">{{ invoice.market.name }}</td>
+          <td class="text-end amount">£{{ invoice.total|floatformat:"2g" }}</td>
+          <td class="action-cell">
+            <div class="invoice-actions">
+              <button class="btn btn-sm" type="button" data-detail-url="{% url 'invoice-detail' invoice.pk %}" data-bs-toggle="modal" data-bs-target="#invoice-details">Детали</button>
+              <button class="btn btn-sm {% if invoice.is_saved %}btn-outline-danger{% else %}btn-outline-primary{% endif %}" type="button"
+                      data-save-url="{% url 'invoice-save' invoice.pk %}" aria-pressed="{{ invoice.is_saved|yesno:'true,false' }}">{% if invoice.is_saved %}Убрать{% else %}Сохранить{% endif %}</button>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-secondary py-4">{% if saved_only %}Сохранённых заказов пока нет.{% else %}По выбранным условиям заказов нет.{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if page_obj.has_other_pages %}
+  <div class="card-footer result-pagination" aria-label="Страницы списка">
+    <span class="text-secondary">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    <div class="btn-list">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-sm" data-page="{{ page_obj.previous_page_number }}" href="{{ list_url }}?month={{ month|urlencode }}&amp;market={{ market|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Назад</a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a class="btn btn-sm" data-page="{{ page_obj.next_page_number }}" href="{{ list_url }}?month={{ month|urlencode }}&amp;market={{ market|urlencode }}&amp;page={{ page_obj.next_page_number }}">Далее</a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,18 @@
+{% with route=request.resolver_match.url_name %}
+<header class="navbar navbar-expand-md app-nav" data-bs-theme="dark">
+  <div class="container-xl">
+    <a class="navbar-brand app-brand" href="{% url 'overview' %}">Розничные продажи</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#retail-nav"
+            aria-controls="retail-nav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <nav class="collapse navbar-collapse" id="retail-nav" aria-label="Основное меню">
+      <ul class="navbar-nav ms-md-auto">
+        <li class="nav-item{% if route == 'overview' %} active{% endif %}"><a class="nav-link" href="{% url 'overview' %}"{% if route == 'overview' %} aria-current="page"{% endif %}>Обзор</a></li>
+        <li class="nav-item{% if route == 'invoices' %} active{% endif %}"><a class="nav-link" href="{% url 'invoices' %}"{% if route == 'invoices' %} aria-current="page"{% endif %}>Заказы</a></li>
+        <li class="nav-item{% if route == 'saved' %} active{% endif %}"><a class="nav-link" href="{% url 'saved' %}"{% if route == 'saved' %} aria-current="page"{% endif %}>Избранное</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+{% endwith %}

@@ -1,0 +1,18 @@
+<div class="row g-3">
+  <div class="col-12 col-sm-6 col-lg-4 metric-col">
+    <div class="card metric-card h-100"><div class="card-body">
+      <div class="text-secondary">Сумма продаж</div>
+      <div class="metric-value">£{{ stats.total|default_if_none:0|floatformat:"2g" }}</div>
+    </div></div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-4 metric-col">
+    <div class="card metric-card h-100"><div class="card-body">
+      <div class="text-secondary">Заказы</div><div class="metric-value">{{ stats.orders|floatformat:"0g" }}</div>
+    </div></div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-4 metric-col">
+    <div class="card metric-card h-100"><div class="card-body">
+      <div class="text-secondary">Страны и территории</div><div class="metric-value">{{ stats.markets }}</div>
+    </div></div>
+  </div>
+</div>

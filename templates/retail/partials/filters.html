@@ -1,0 +1,28 @@
+<form method="get" action="{{ list_url }}" id="invoice-filters" class="filter-grid">
+  <div>
+    <label class="form-label" for="filter-month">Месяц</label>
+    <select class="form-select" id="filter-month" name="month">
+      <option value="">Все месяцы</option>
+      {% for item in months %}
+        {% with key=item|date:"Y-m" %}
+          <option value="{{ key }}"{% if key == month %} selected{% endif %}>{{ item|date:"F Y" }}</option>
+        {% endwith %}
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label" for="filter-market">Страна</label>
+    <select class="form-select" id="filter-market" name="market">
+      <option value="">Все страны</option>
+      {% for item in markets %}
+        {% with key=item.pk|stringformat:"s" %}
+          <option value="{{ key }}"{% if key == market %} selected{% endif %}>{{ item.name }}</option>
+        {% endwith %}
+      {% endfor %}
+    </select>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" type="submit">Применить</button>
+    <a class="btn" href="{{ list_url }}" id="clear-filters">Сбросить</a>
+  </div>
+</form>
